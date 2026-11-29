@@ -24,6 +24,7 @@ import {
   formatRelativeTime,
 } from "@/features/dashboard/dashboard.utils";
 import { MarkAlertsReadButton } from "./AgentButtons";
+import AgentsFlow from "./AgentsFlow";
 import {
   ACTION_LABEL,
   AGENTS,
@@ -449,6 +450,8 @@ export default function AgentsView({
           }
         />
       </div>
+
+      <AgentsFlow />
 
       {isAdmin && sentinel && !sentinel.enabled && (
         <p className="rounded-xl border border-amber-300/20 bg-amber-300/10 px-4 py-3 text-sm text-amber-100">

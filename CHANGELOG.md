@@ -5,6 +5,23 @@ Todas las versiones de Mail Guard siguen [SemVer](https://semver.org/lang/es/):
 `.github/workflows/release.yml` (imagen en GHCR + GitHub Release con la
 extensión).
 
+## [2.6.0]
+
+### Nuevo
+
+- **Flujo animado de los agentes** en la página **Agentes IA** del panel. Son 11
+  escenas que encienden, paso a paso, quién actúa y por dónde viaja la
+  información:
+  - el Analista: percibir, reglas y Jev, consultar la pizarra y responder;
+  - el Centinela: disparadores, percibir, deliberar y actuar;
+  - el cierre, que muestra a los dos agentes conectados.
+- Tiene controles para reproducir, pausar, avanzar y retroceder, y una línea de
+  tiempo para saltar a cualquier paso. Está hecho con React, SVG y CSS, sin
+  librerías nuevas, y respeta «reducir movimiento». El diagrama se escala al
+  ancho disponible y en móvil se desplaza de lado.
+- **Guía de estudio** para la exposición y la evaluación escrita, en
+  [`docs/presentacion/Guia-de-estudio-Agentes-y-Evaluacion.pdf`](docs/presentacion/Guia-de-estudio-Agentes-y-Evaluacion.pdf).
+
 ## [2.5.2]
 
 ### Corregido
