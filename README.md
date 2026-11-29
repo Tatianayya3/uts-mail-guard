@@ -246,8 +246,8 @@ Sin la clave, el Centinela queda desactivado y todo lo demás funciona igual.
 2. Nombra el primer admin (después lo puedes hacer desde **Usuarios** en el panel):
 
    ```sql
-   update public.profiles set role = admin
-   where id in (select id from auth.users where email = tu-correo@ejemplo.com);
+   update public.profiles set role = 'admin'
+   where id in (select id from auth.users where email = 'tu-correo@ejemplo.com');
    ```
 
 Los admins ven además **Usuarios**, **Entregables**, **Minería**, **Pruebas**, el estado
