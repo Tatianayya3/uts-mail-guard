@@ -80,3 +80,37 @@
     animation: test-row-in 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
   }
 }
+
+/* Flujo animado de los agentes (features/agents/AgentsFlow.tsx). */
+@keyframes flow-dash {
+  to {
+    stroke-dashoffset: -28;
+  }
+}
+.animate-flow-dash {
+  animation: flow-dash 0.9s linear infinite;
+}
+@keyframes flow-caption-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.animate-flow-caption {
+  animation: flow-caption-in 0.35s ease-out;
+}
+@keyframes flow-progress {
+  from {
+    width: 0%;
+  }
+  to {
+    width: 100%;
+  }
+}
+.animate-flow-progress {
+  animation: flow-progress linear forwards;
+}
