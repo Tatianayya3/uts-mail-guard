@@ -2,6 +2,7 @@ import { createClient, type User } from "@supabase/supabase-js";
 import { roleSchema, type AdminUser, type Role } from "@mail-guard/contracts";
 import type { Logger } from "@mail-guard/service-kit";
 import type { AdminRepository } from "../application/ports";
+import { createSkewTolerantFetch } from "./supabase.fetch";
 
 const HINT = "¿Ejecutaste supabase/migrations/0007_roles.sql?";
 /** Tope de usuarios por página en la API de administración de Supabase. */
@@ -27,6 +28,12 @@ export function createSupabaseAdminRepository(
 ): AdminRepository {
   const db = createClient(config.url, config.secretKey, {
     auth: { persistSession: false, autoRefreshToken: false },
+    global: {
+      fetch: createSkewTolerantFetch({
+        onRetry: (attempt) =>
+          logger.warn("admin_clock_skew_retry", { attempt }),
+      }),
+    },
   });
 
   const toAdminUser = (

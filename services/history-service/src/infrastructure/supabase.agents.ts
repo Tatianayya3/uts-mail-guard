@@ -1,4 +1,5 @@
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
+import { createSkewTolerantFetch } from "./supabase.fetch";
 import {
   agentRunSchema,
   type AgentAlert,
@@ -80,6 +81,12 @@ export function createSupabaseSentinelRepository(
 ): SentinelRepository {
   const db: SupabaseClient = createClient(config.url, config.secretKey, {
     auth: { persistSession: false, autoRefreshToken: false },
+    global: {
+      fetch: createSkewTolerantFetch({
+        onRetry: (attempt) =>
+          logger.warn("sentinel_clock_skew_retry", { attempt }),
+      }),
+    },
   });
 
   const fail = (event: string, message: string): never => {
