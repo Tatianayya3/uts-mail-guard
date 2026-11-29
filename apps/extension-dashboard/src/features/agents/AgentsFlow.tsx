@@ -198,8 +198,8 @@ type Scene = {
   title: string;
   agent: "analyst" | "sentinel" | "both";
   text: string;
-  /** El concepto de clase que ilustra la escena. */
-  term?: string;
+  /** La idea de la escena en pocas palabras. */
+  summary?: string;
   nodes: NodeId[];
   edges: EdgeId[];
   chips?: string[];
@@ -211,7 +211,7 @@ const SCENES: Scene[] = [
     title: "Abres un correo",
     agent: "analyst",
     text: "Te llega un correo que te parece raro. Pulsas el botón «Escanear correo» de la extensión.",
-    term: "Semiautomático: el agente actúa cuando tú se lo pides.",
+    summary: "Tú pides la revisión con un clic.",
     nodes: ["user", "ext"],
     edges: ["user-ext"],
   },
@@ -219,7 +219,7 @@ const SCENES: Scene[] = [
     title: "La extensión lo envía a revisar",
     agent: "analyst",
     text: "Toma lo importante del correo: quién lo envía, el asunto, el texto y los enlaces. Los archivos adjuntos nunca salen de tu correo.",
-    term: "Sensores: lo que el agente puede «ver».",
+    summary: "Solo viaja lo necesario para revisar el correo.",
     nodes: ["ext", "gw"],
     edges: ["ext-gw"],
   },
@@ -227,7 +227,7 @@ const SCENES: Scene[] = [
     title: "El Analista busca pistas de estafa",
     agent: "analyst",
     text: "¿El remitente se hace pasar por un banco o una empresa? ¿Los enlaces llevan a sitios raros? También le pregunta a Jev, nuestra inteligencia artificial, si el correo te presiona o te pide datos.",
-    term: "Reactivo: reglas del tipo «si pasa esto, entonces…».",
+    summary: "Busca señales de engaño en el correo.",
     nodes: ["gw", "analyst"],
     edges: ["gw-analyst"],
     chips: ["Reglas", "Jev"],
@@ -236,7 +236,7 @@ const SCENES: Scene[] = [
     title: "Revisa la lista de estafas conocidas",
     agent: "analyst",
     text: "Consulta las estafas que el Centinela ya descubrió en la comunidad. Así sabe cosas que el correo, por sí solo, no muestra.",
-    term: "Basado en modelo: decide con lo que ve y con lo que ya sabe.",
+    summary: "Usa lo que la comunidad ya descubrió.",
     nodes: ["board", "analyst"],
     edges: ["board-analyst"],
     chips: ["Pizarra"],
@@ -245,7 +245,7 @@ const SCENES: Scene[] = [
     title: "Te da el resultado",
     agent: "analyst",
     text: "Te dice si el correo es seguro, sospechoso o peligroso, con una nota de 0 a 100 y un consejo claro de qué hacer.",
-    term: "Actuadores: la forma en que el agente responde.",
+    summary: "En segundos sabes si es seguro y qué hacer.",
     nodes: ["analyst", "verdict", "user"],
     edges: ["analyst-verdict", "verdict-user"],
     verdict: "Peligroso · 12",
@@ -254,7 +254,7 @@ const SCENES: Scene[] = [
     title: "El resultado se guarda",
     agent: "both",
     text: "Queda en tu historial. Si el correo era peligroso, eso le avisa al Centinela que hay algo que revisar.",
-    term: "Evento: algo que pone en marcha al otro agente.",
+    summary: "Tu resultado ayuda a proteger a los demás.",
     nodes: ["gw", "history"],
     edges: ["gw-history"],
   },
@@ -262,7 +262,7 @@ const SCENES: Scene[] = [
     title: "El Centinela se activa solo",
     agent: "sentinel",
     text: "Nadie tiene que pulsar nada: se activa cada 30 minutos y cuando llega un correo peligroso. Un administrador también puede activarlo con un botón.",
-    term: "Automático: el agente actúa por sí mismo.",
+    summary: "Vigila sin que nadie se lo pida.",
     nodes: ["clock", "sentinel"],
     edges: ["clock-sentinel"],
   },
@@ -270,7 +270,7 @@ const SCENES: Scene[] = [
     title: "Observa a toda la comunidad",
     agent: "sentinel",
     text: "Cuenta cuántas personas recibieron correos peligrosos de cada dirección (por ejemplo, @banco-falso.com). Nunca lee lo que dicen los correos.",
-    term: "Percibir: reunir información del entorno.",
+    summary: "Mira cifras, nunca tus mensajes.",
     nodes: ["history", "sentinel"],
     edges: ["history-sentinel"],
     chips: ["Percibir"],
@@ -279,7 +279,7 @@ const SCENES: Scene[] = [
     title: "Decide qué hacer",
     agent: "sentinel",
     text: "Compara lo que ve con lo que ya sabía. Si varias personas recibieron estafas de la misma dirección, concluye que es una campaña. Atiende primero lo más grave.",
-    term: "Deliberativo: piensa y elige antes de actuar.",
+    summary: "Distingue una campaña real de un caso aislado.",
     nodes: ["sentinel"],
     edges: [],
     chips: ["Deliberar"],
@@ -288,7 +288,7 @@ const SCENES: Scene[] = [
     title: "Avisa a todos",
     agent: "sentinel",
     text: "Agrega la campaña a la lista de estafas conocidas y envía una alerta a las personas que recibieron esos correos.",
-    term: "Actuar: cambiar el entorno para cumplir su objetivo.",
+    summary: "Protege a todos los que recibieron la estafa.",
     nodes: ["sentinel", "board", "alerts"],
     edges: ["sentinel-board", "sentinel-alerts"],
     chips: ["Actuar"],
@@ -297,7 +297,7 @@ const SCENES: Scene[] = [
     title: "Trabajan en equipo",
     agent: "both",
     text: "Si te llega otro correo del mismo estafador, aunque se vea inofensivo, el Analista lo reconoce gracias al Centinela y te avisa que es peligroso.",
-    term: "Sistema multiagente: los agentes comparten lo que saben.",
+    summary: "Lo que descubre uno, lo usa el otro.",
     nodes: ["user", "ext", "gw", "board", "analyst", "verdict"],
     edges: [
       "user-ext",
@@ -597,12 +597,12 @@ export default function AgentsFlow() {
           <p className="mt-2 max-w-3xl text-[15px] leading-relaxed text-white/85 md:text-base">
             {scene.text}
           </p>
-          {scene.term && (
+          {scene.summary && (
             <p className="mt-3 inline-block rounded-lg border border-white/10 bg-white/5 px-3 py-1.5 text-[13px] leading-snug text-guard-text-muted">
               <span className="mr-1.5 font-semibold text-guard-accent">
-                En clase:
+                Resumen:
               </span>
-              {scene.term}
+              {scene.summary}
             </p>
           )}
         </div>
