@@ -22,6 +22,15 @@ extensión).
 - **Guía de estudio** para la exposición y la evaluación escrita, en
   [`docs/presentacion/Guia-de-estudio-Agentes-y-Evaluacion.pdf`](docs/presentacion/Guia-de-estudio-Agentes-y-Evaluacion.pdf).
 
+### Corregido
+
+- **«El ciclo falló: Centinela: JWT issued at future».** Con la clave secreta
+  nueva (`sb_secret_…`), Supabase cambia la clave por un JWT de corta vida. Si
+  el reloj de su gateway va unos segundos adelantado respecto a la base,
+  PostgREST rechaza ese token (401 `PGRST303`). Los clientes del Centinela y
+  de Usuarios ahora reintentan ese caso hasta 3 veces (esperas de 1 s y 2 s);
+  cualquier otro 401 se devuelve igual.
+
 ## [2.5.2]
 
 ### Corregido

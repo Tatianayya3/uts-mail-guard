@@ -106,7 +106,7 @@ const NODES: Record<NodeId, FlowNode> = {
     w: 180,
     h: 78,
     title: "Historial",
-    hint: "Supabase · mail_scans",
+    hint: "Resultados guardados",
     icon: Database,
   },
   board: {
@@ -115,7 +115,7 @@ const NODES: Record<NodeId, FlowNode> = {
     w: 200,
     h: 78,
     title: "Pizarra compartida",
-    hint: "threat_domains",
+    hint: "Estafas conocidas",
     icon: ClipboardList,
   },
   clock: {
@@ -198,6 +198,8 @@ type Scene = {
   title: string;
   agent: "analyst" | "sentinel" | "both";
   text: string;
+  /** El concepto de clase que ilustra la escena. */
+  term?: string;
   nodes: NodeId[];
   edges: EdgeId[];
   chips?: string[];
@@ -208,83 +210,94 @@ const SCENES: Scene[] = [
   {
     title: "Abres un correo",
     agent: "analyst",
-    text: "Abres un correo en Gmail u Outlook y pulsas «Escanear correo». El Analista es semiautomático: actúa cuando tú se lo pides.",
+    text: "Te llega un correo que te parece raro. Pulsas el botón «Escanear correo» de la extensión.",
+    term: "Semiautomático: el agente actúa cuando tú se lo pides.",
     nodes: ["user", "ext"],
     edges: ["user-ext"],
   },
   {
-    title: "La extensión lo envía",
+    title: "La extensión lo envía a revisar",
     agent: "analyst",
-    text: "La extensión manda al gateway el remitente, el asunto, el texto y los enlaces. Los adjuntos nunca salen de tu correo.",
+    text: "Toma lo importante del correo: quién lo envía, el asunto, el texto y los enlaces. Los archivos adjuntos nunca salen de tu correo.",
+    term: "Sensores: lo que el agente puede «ver».",
     nodes: ["ext", "gw"],
     edges: ["ext-gw"],
   },
   {
-    title: "El Analista percibe",
+    title: "El Analista busca pistas de estafa",
     agent: "analyst",
-    text: "Sus sensores leen el correo. Aplica reglas condición → acción (¿imita a una marca? ¿el enlace va a una IP?) y le pregunta a Jev si suplanta, presiona o pide datos.",
+    text: "¿El remitente se hace pasar por un banco o una empresa? ¿Los enlaces llevan a sitios raros? También le pregunta a Jev, nuestra inteligencia artificial, si el correo te presiona o te pide datos.",
+    term: "Reactivo: reglas del tipo «si pasa esto, entonces…».",
     nodes: ["gw", "analyst"],
     edges: ["gw-analyst"],
     chips: ["Reglas", "Jev"],
   },
   {
-    title: "Consulta la pizarra",
+    title: "Revisa la lista de estafas conocidas",
     agent: "analyst",
-    text: "Su modelo del mundo incluye las campañas que publicó el Centinela. Por eso es reactivo basado en modelo: decide con lo que ve y con lo que sabe.",
+    text: "Consulta las estafas que el Centinela ya descubrió en la comunidad. Así sabe cosas que el correo, por sí solo, no muestra.",
+    term: "Basado en modelo: decide con lo que ve y con lo que ya sabe.",
     nodes: ["board", "analyst"],
     edges: ["board-analyst"],
     chips: ["Pizarra"],
   },
   {
-    title: "Te responde",
+    title: "Te da el resultado",
     agent: "analyst",
-    text: "Actuadores: veredicto (seguro, sospechoso o peligroso), un puntaje de 0 a 100 y un consejo en lenguaje simple.",
+    text: "Te dice si el correo es seguro, sospechoso o peligroso, con una nota de 0 a 100 y un consejo claro de qué hacer.",
+    term: "Actuadores: la forma en que el agente responde.",
     nodes: ["analyst", "verdict", "user"],
     edges: ["analyst-verdict", "verdict-user"],
     verdict: "Peligroso · 12",
   },
   {
-    title: "Se guarda el análisis",
+    title: "El resultado se guarda",
     agent: "both",
-    text: "El gateway guarda el resultado en tu historial. Si el correo es riesgoso, ese guardado es un evento que despierta al Centinela.",
+    text: "Queda en tu historial. Si el correo era peligroso, eso le avisa al Centinela que hay algo que revisar.",
+    term: "Evento: algo que pone en marcha al otro agente.",
     nodes: ["gw", "history"],
     edges: ["gw-history"],
   },
   {
-    title: "Algo despierta al Centinela",
+    title: "El Centinela se activa solo",
     agent: "sentinel",
-    text: "Es automático: corre cada 30 minutos, al arrancar y 45 s después de un análisis riesgoso. Un admin también puede pulsar «Ejecutar Centinela».",
+    text: "Nadie tiene que pulsar nada: se activa cada 30 minutos y cuando llega un correo peligroso. Un administrador también puede activarlo con un botón.",
+    term: "Automático: el agente actúa por sí mismo.",
     nodes: ["clock", "sentinel"],
     edges: ["clock-sentinel"],
   },
   {
-    title: "Percibe",
+    title: "Observa a toda la comunidad",
     agent: "sentinel",
-    text: "Lee solo conteos por dominio de los últimos 30 días: reportes peligrosos, sospechosos, seguros y cuántos usuarios distintos. Nunca el contenido de los correos.",
+    text: "Cuenta cuántas personas recibieron correos peligrosos de cada dirección (por ejemplo, @banco-falso.com). Nunca lee lo que dicen los correos.",
+    term: "Percibir: reunir información del entorno.",
     nodes: ["history", "sentinel"],
     edges: ["history-sentinel"],
     chips: ["Percibir"],
   },
   {
-    title: "Delibera",
+    title: "Decide qué hacer",
     agent: "sentinel",
-    text: "Compara lo que observa con lo que ya cree y elige: publicar, escalar, refrescar, retirar o descartar. Atiende primero lo más grave: utilidad = 3·peligrosos + sospechosos + 2·usuarios − 2·seguros.",
+    text: "Compara lo que ve con lo que ya sabía. Si varias personas recibieron estafas de la misma dirección, concluye que es una campaña. Atiende primero lo más grave.",
+    term: "Deliberativo: piensa y elige antes de actuar.",
     nodes: ["sentinel"],
     edges: [],
     chips: ["Deliberar"],
   },
   {
-    title: "Actúa",
+    title: "Avisa a todos",
     agent: "sentinel",
-    text: "Publica la campaña en la pizarra compartida y crea alertas para las personas que recibieron esos correos.",
+    text: "Agrega la campaña a la lista de estafas conocidas y envía una alerta a las personas que recibieron esos correos.",
+    term: "Actuar: cambiar el entorno para cumplir su objetivo.",
     nodes: ["sentinel", "board", "alerts"],
     edges: ["sentinel-board", "sentinel-alerts"],
     chips: ["Actuar"],
   },
   {
-    title: "Los agentes, conectados",
+    title: "Trabajan en equipo",
     agent: "both",
-    text: "Llega otro correo del mismo dominio, aunque parezca tranquilo. El Analista lo lee en la pizarra y lo marca peligroso: «Reportado por el agente Centinela».",
+    text: "Si te llega otro correo del mismo estafador, aunque se vea inofensivo, el Analista lo reconoce gracias al Centinela y te avisa que es peligroso.",
+    term: "Sistema multiagente: los agentes comparten lo que saben.",
     nodes: ["user", "ext", "gw", "board", "analyst", "verdict"],
     edges: [
       "user-ext",
@@ -562,19 +575,37 @@ export default function AgentsFlow() {
         </div>
       </div>
 
-      {/* Narración de la escena actual. */}
+      {/* Narración de la escena actual: grande y en lenguaje cotidiano. */}
       <div
         key={step}
         aria-live="polite"
-        className="animate-flow-caption rounded-xl border border-guard-accent/20 bg-guard-accent/5 px-4 py-3"
+        className="animate-flow-caption flex gap-4 rounded-xl border border-guard-accent/25 bg-black/30 p-4 md:p-5"
       >
-        <p className="text-[11px] font-semibold uppercase tracking-wider text-guard-accent">
-          Paso {step + 1} de {SCENES.length} · {AGENT_LABEL[scene.agent]}
-        </p>
-        <p className="mt-1 text-base font-semibold text-white">{scene.title}</p>
-        <p className="mt-1 text-sm leading-relaxed text-guard-text-muted">
-          {scene.text}
-        </p>
+        <span
+          aria-hidden="true"
+          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-guard-accent text-base font-bold text-black"
+        >
+          {step + 1}
+        </span>
+        <div className="min-w-0">
+          <p className="text-xs font-semibold text-guard-accent">
+            {AGENT_LABEL[scene.agent]} · paso {step + 1} de {SCENES.length}
+          </p>
+          <p className="mt-1 text-lg font-semibold leading-snug text-white md:text-xl">
+            {scene.title}
+          </p>
+          <p className="mt-2 max-w-3xl text-[15px] leading-relaxed text-white/85 md:text-base">
+            {scene.text}
+          </p>
+          {scene.term && (
+            <p className="mt-3 inline-block rounded-lg border border-white/10 bg-white/5 px-3 py-1.5 text-[13px] leading-snug text-guard-text-muted">
+              <span className="mr-1.5 font-semibold text-guard-accent">
+                En clase:
+              </span>
+              {scene.term}
+            </p>
+          )}
+        </div>
       </div>
 
       {/* Línea de tiempo: cada punto es una escena. */}
