@@ -5,6 +5,22 @@ Todas las versiones de Mail Guard siguen [SemVer](https://semver.org/lang/es/):
 `.github/workflows/release.yml` (imagen en GHCR + GitHub Release con la
 extensión).
 
+## [Sin publicar]
+
+### Nuevo
+
+- **Reto multiagente:** escenario de acoplamiento y prueba de estrés con el código
+  real de ambos agentes (`bun run reto:estres`), y el análisis técnico en
+  `docs/RETO-MULTIAGENTE.md`.
+
+### Corregido
+
+- **Centinela: conflicto de metas con el cupo lleno.** Si había más trabajo que
+  acciones por ciclo, refrescar una campaña conocida y muy reportada le ganaba a
+  publicar una campaña nueva, y nadie era avisado hasta el ciclo siguiente. Ahora
+  se atiende primero detectar y escalar, y después mantener; dentro de cada
+  grupo decide la utilidad.
+
 ## [2.6.0]
 
 ### Nuevo

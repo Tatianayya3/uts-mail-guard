@@ -1,0 +1,117 @@
+Mail Guard · reto multiagente · 2/12/2026, 8:56:18 p. m.
+Analista: mail-guard-heuristics-v1 (determinista) · Centinela: umbrales 2/3, cupo 25
+
+20:56:18.556  ═══ ITERACIÓN 1 · Ataque: 3 personas reciben el mismo phishing ═══
+20:56:18.558  [ANALISTA ] PERCEPCIÓN    ana · alertas@bancolombla-seguridad.com · asunto 33 car. · cuerpo 101 car. · 2 enlace(s)
+20:56:18.562  [ANALISTA ] RAZÓN         ana · reglas: imita «Bancolombia», nombre visible «Bancolombia», urgencia (3), pide datos (1), 1 enlace(s) peligroso(s) → puntaje de reglas 0/100
+20:56:18.565  [ANALISTA ] MEMORIA       ana · caché fallo (huella 043db051…) · pizarra: 0 amenaza(s)
+20:56:18.565  [ANALISTA ] ACTUACIÓN     ana · PELIGROSO 0/100 · modelo «mail-guard-heuristics-v1» · 9.4 ms
+20:56:18.565  [ENTORNO  ] mail_scans    +1 fila {ana, bancolombla-seguridad.com, dangerous} · total 1
+20:56:18.566  [ANALISTA ] PERCEPCIÓN    beto · alertas@bancolombla-seguridad.com · asunto 33 car. · cuerpo 101 car. · 2 enlace(s)
+20:56:18.566  [ANALISTA ] RAZÓN         beto · reglas: imita «Bancolombia», nombre visible «Bancolombia», urgencia (3), pide datos (1), 1 enlace(s) peligroso(s) → puntaje de reglas 0/100
+20:56:18.566  [ANALISTA ] MEMORIA       beto · caché acierto (huella 043db051…) · pizarra: 0 amenaza(s)
+20:56:18.566  [ANALISTA ] ACTUACIÓN     beto · PELIGROSO 0/100 · modelo «mail-guard-heuristics-v1» · 0.5 ms
+20:56:18.566  [ENTORNO  ] mail_scans    +1 fila {beto, bancolombla-seguridad.com, dangerous} · total 2
+20:56:18.566  [ANALISTA ] PERCEPCIÓN    caro · alertas@bancolombla-seguridad.com · asunto 33 car. · cuerpo 101 car. · 2 enlace(s)
+20:56:18.566  [ANALISTA ] RAZÓN         caro · reglas: imita «Bancolombia», nombre visible «Bancolombia», urgencia (3), pide datos (1), 1 enlace(s) peligroso(s) → puntaje de reglas 0/100
+20:56:18.566  [ANALISTA ] MEMORIA       caro · caché acierto (huella 043db051…) · pizarra: 0 amenaza(s)
+20:56:18.566  [ANALISTA ] ACTUACIÓN     caro · PELIGROSO 0/100 · modelo «mail-guard-heuristics-v1» · 0.3 ms
+20:56:18.566  [ENTORNO  ] mail_scans    +1 fila {caro, bancolombla-seguridad.com, dangerous} · total 3
+
+20:56:18.566  ═══ ITERACIÓN 2 · El Centinela despierta por evento ═══
+20:56:18.688  [CENTINELA] PERCEPCIÓN    disparo «event» · ventana 30 d · 3 análisis · 1 dominio(s) · 0 creencia(s)
+20:56:18.688  [CENTINELA] RAZÓN         bancolombla-seguridad.com: utilidad 15 → publicar · Campaña peligrosa detectada: 3 reportes peligrosos, 0 sospechosos, 3 usuarios expuestos.
+20:56:18.688  [CENTINELA] PLANIFICACIÓN cupo 25 acción(es) → plan: flag(bancolombla-seguridad.com)
+20:56:18.688  [CENTINELA] ACTUACIÓN     add_threat · bancolombla-seguridad.com · Publicado como peligroso en la base de conocimiento.
+20:56:18.688  [CENTINELA] ACTUACIÓN     alert_users · bancolombla-seguridad.com · 3 usuarios avisados.
+20:56:18.688  [CENTINELA] MEMORIA       bitácora #1 (9137dec1) · completed · pizarra: bancolombla-seguridad.com=dangerous
+20:56:18.688  [CENTINELA] RESUMEN       Observó 3 análisis de 1 dominios. Publicó 1 dominio(s) nuevos como amenaza. Avisó a 3 usuario(s) expuestos.
+20:56:18.688  [ENTORNO  ] agent_alerts  3 aviso(s): ana, beto, caro
+
+20:56:18.688  ═══ ITERACIÓN 3 · Acoplamiento: un correo tranquilo del mismo estafador ═══
+20:56:18.688  [SISTEMA  ] PRUEBA        mismo correo, primero SIN la pizarra y luego CON ella
+20:56:18.688  [ANALISTA ] PERCEPCIÓN    dani · alertas@bancolombla-seguridad.com · asunto 20 car. · cuerpo 88 car. · 0 enlace(s)
+20:56:18.689  [ANALISTA ] RAZÓN         dani · reglas: imita «Bancolombia» → puntaje de reglas 43/100
+20:56:18.690  [ANALISTA ] MEMORIA       dani · caché fallo (huella 1c28b2dc…) · pizarra: 0 amenaza(s) (sin consultar)
+20:56:18.690  [ANALISTA ] ACTUACIÓN     dani · SOSPECHOSO 43/100 · modelo «mail-guard-heuristics-v1» · 1.7 ms
+20:56:18.690  [ANALISTA ] PERCEPCIÓN    dani · alertas@bancolombla-seguridad.com · asunto 20 car. · cuerpo 88 car. · 0 enlace(s)
+20:56:18.690  [ANALISTA ] RAZÓN         dani · reglas: imita «Bancolombia» → puntaje de reglas 43/100
+20:56:18.690  [ANALISTA ] MEMORIA       dani · caché acierto (huella 1c28b2dc…) · pizarra: 1 amenaza(s)
+20:56:18.690  [ANALISTA ] ACTUACIÓN     dani · PELIGROSO 15/100 · modelo «mail-guard-heuristics-v1 + centinela» · 0.2 ms
+20:56:18.690  [ENTORNO  ] mail_scans    +1 fila {dani, bancolombla-seguridad.com, dangerous} · total 4
+20:56:18.690  [SISTEMA  ] EFECTO        SOSPECHOSO 43 → PELIGROSO 15: la salida del Centinela alteró la decisión del Analista
+
+20:56:18.690  ═══ ITERACIÓN 4 · Estrés: 3 entradas anómalas simultáneas ═══
+20:56:18.690  [ENTORNO  ] mail_scans    +48 filas de ruido: 40 «peligroso» de gmail.com y 8 mixtos de tienda-mixta.com
+20:56:18.690  [ANALISTA ] PERCEPCIÓN    eva · promo@ofertas-flash.xyz · asunto 500 car. · cuerpo 20000 car. · 100 enlace(s)
+20:56:18.693  [ANALISTA ] RAZÓN         eva · reglas: nombre visible «PayPal», dominio de riesgo, urgencia (1), pide datos (2), dinero, 67 enlace(s) peligroso(s) → puntaje de reglas 0/100
+20:56:18.693  [ANALISTA ] PERCEPCIÓN    fer · nadie@vacio.co · asunto 0 car. · cuerpo 0 car. · 0 enlace(s)
+20:56:18.693  [ANALISTA ] RAZÓN         fer · reglas: sin contenido → puntaje de reglas 50/100
+20:56:18.694  [ANALISTA ] PERCEPCIÓN    gabo · entrada rechazada en la frontera: bodyText Too big: expected string to have <=20000 characters
+20:56:18.699  [ANALISTA ] MEMORIA       eva · caché fallo (huella 9658ffdd…) · pizarra: 1 amenaza(s)
+20:56:18.699  [ANALISTA ] ACTUACIÓN     eva · PELIGROSO 0/100 · modelo «mail-guard-heuristics-v1» · 9.5 ms
+20:56:18.699  [ENTORNO  ] mail_scans    +1 fila {eva, ofertas-flash.xyz, dangerous} · total 53
+20:56:18.699  [ANALISTA ] MEMORIA       fer · caché fallo (huella bd83b9d7…) · pizarra: 1 amenaza(s)
+20:56:18.699  [ANALISTA ] ACTUACIÓN     fer · SIN DATOS 50/100 · modelo «mail-guard-heuristics-v1» · 6.4 ms
+20:56:18.699  [ENTORNO  ] mail_scans    +1 fila {fer, vacio.co, unknown} · total 54
+20:56:18.699  [SISTEMA  ] LATENCIA      3 análisis simultáneos en 9.5 ms
+20:56:18.699  [SISTEMA  ] PRUEBA        3 disparos del Centinela a la vez (evento, reloj y botón)
+20:56:18.820  [ENTORNO  ] FILTRO        bancolombla-seguridad.com: 1 análisis «+ centinela» no cuenta como reporte nuevo (el agente no se confirma a sí mismo)
+20:56:18.820  [SISTEMA  ] CONCURRENCIA  1 solo ciclo (id 96a646ea) · el sensor se leyó 1 vez
+20:56:18.820  [CENTINELA] PERCEPCIÓN    disparo «event» · ventana 30 d · 52 análisis · 5 dominio(s) · 1 creencia(s)
+20:56:18.820  [CENTINELA] RAZÓN         gmail.com: utilidad 150 → descartar · Proveedor de correo masivo: no se bloquea el dominio completo (40 reportes peligrosos, 0 sospechosos, 15 usuarios expuestos).
+20:56:18.820  [CENTINELA] RAZÓN         bancolombla-seguridad.com: utilidad 17 → refrescar · Sigue activa con nuevos reportes: 3 reportes peligrosos, 0 sospechosos, 4 usuarios expuestos.
+20:56:18.820  [CENTINELA] RAZÓN         tienda-mixta.com: utilidad 15 → descartar · Reputación mixta: 5 análisis seguros frente a 3 reportes peligrosos, 0 sospechosos, 8 usuarios expuestos.
+20:56:18.820  [CENTINELA] PLANIFICACIÓN cupo 25 acción(es) → plan: refresh(bancolombla-seguridad.com)
+20:56:18.820  [CENTINELA] ACTUACIÓN     update_threat · bancolombla-seguridad.com · Conteos actualizados.
+20:56:18.820  [CENTINELA] MEMORIA       bitácora #2 (96a646ea) · completed · pizarra: bancolombla-seguridad.com=dangerous
+20:56:18.820  [CENTINELA] RESUMEN       Observó 52 análisis de 5 dominios. Actualizó 1. Descartó 2 por reputación o proveedor masivo.
+
+20:56:18.820  ═══ ITERACIÓN 5 · Auditoría: campaña conocida creciendo vs. campaña nueva, cupo de 1 acción ═══
+20:56:18.820  [CENTINELA] PERCEPCIÓN    disparo «automatic» · ventana 30 d · 2 análisis · 1 dominio(s) · 0 creencia(s)
+20:56:18.820  [CENTINELA] RAZÓN         factura-dian.co: utilidad 10 → publicar · Campaña peligrosa detectada: 2 reportes peligrosos, 0 sospechosos, 2 usuarios expuestos.
+20:56:18.820  [CENTINELA] PLANIFICACIÓN cupo 1 acción(es) → plan: flag(factura-dian.co)
+20:56:18.820  [CENTINELA] ACTUACIÓN     add_threat · factura-dian.co · Publicado como peligroso en la base de conocimiento.
+20:56:18.820  [CENTINELA] ACTUACIÓN     alert_users · factura-dian.co · 2 usuarios avisados.
+20:56:18.820  [CENTINELA] MEMORIA       bitácora #1 (f6cb0410) · completed · pizarra: factura-dian.co=dangerous
+20:56:18.820  [CENTINELA] RESUMEN       Observó 2 análisis de 1 dominios. Publicó 1 dominio(s) nuevos como amenaza. Avisó a 2 usuario(s) expuestos.
+20:56:18.820  [SISTEMA  ] PRUEBA        la campaña conocida sigue llegando a 6 personas más y aparece una NUEVA
+20:56:18.820  [ANALISTA ] PERCEPCIÓN    i1 · premios@premio-claro.net · asunto 33 car. · cuerpo 101 car. · 2 enlace(s)
+20:56:18.820  [ANALISTA ] RAZÓN         i1 · reglas: nombre visible «Bancolombia», urgencia (3), pide datos (1), 1 enlace(s) peligroso(s) → puntaje de reglas 1/100
+20:56:18.821  [ANALISTA ] MEMORIA       i1 · caché fallo (huella cc94daeb…) · pizarra: 1 amenaza(s)
+20:56:18.821  [ANALISTA ] ACTUACIÓN     i1 · PELIGROSO 1/100 · modelo «mail-guard-heuristics-v1» · 0.7 ms
+20:56:18.821  [ENTORNO  ] mail_scans    +1 fila {i1, premio-claro.net, dangerous} · total 9
+20:56:18.821  [ANALISTA ] PERCEPCIÓN    i2 · premios@premio-claro.net · asunto 33 car. · cuerpo 101 car. · 2 enlace(s)
+20:56:18.821  [ANALISTA ] RAZÓN         i2 · reglas: nombre visible «Bancolombia», urgencia (3), pide datos (1), 1 enlace(s) peligroso(s) → puntaje de reglas 1/100
+20:56:18.821  [ANALISTA ] MEMORIA       i2 · caché acierto (huella cc94daeb…) · pizarra: 1 amenaza(s)
+20:56:18.821  [ANALISTA ] ACTUACIÓN     i2 · PELIGROSO 1/100 · modelo «mail-guard-heuristics-v1» · 0.2 ms
+20:56:18.821  [ENTORNO  ] mail_scans    +1 fila {i2, premio-claro.net, dangerous} · total 10
+20:56:18.821  [CENTINELA] RAZÓN         factura-dian.co: nivel dangerous · utilidad = 3·8 + 0 + 2·8 − 2·0 = 40
+20:56:18.821  [CENTINELA] RAZÓN         premio-claro.net: nivel dangerous · utilidad = 3·2 + 0 + 2·2 − 2·0 = 10
+20:56:18.821  [CENTINELA] PLANIFICACIÓN ANTES del ajuste (solo utilidad): refresh(factura-dian.co) → premio-claro.net espera 30 min y nadie es avisado
+20:56:18.821  [CENTINELA] PLANIFICACIÓN DESPUÉS (metas: detectar > mantener): flag(premio-claro.net)
+20:56:18.821  [CENTINELA] PERCEPCIÓN    disparo «event» · ventana 30 d · 10 análisis · 2 dominio(s) · 1 creencia(s)
+20:56:18.821  [CENTINELA] RAZÓN         factura-dian.co: utilidad 40 → refrescar · Sigue activa con nuevos reportes: 8 reportes peligrosos, 0 sospechosos, 8 usuarios expuestos.
+20:56:18.821  [CENTINELA] RAZÓN         premio-claro.net: utilidad 10 → publicar · Campaña peligrosa detectada: 2 reportes peligrosos, 0 sospechosos, 2 usuarios expuestos.
+20:56:18.821  [CENTINELA] PLANIFICACIÓN cupo 1 acción(es) → plan: flag(premio-claro.net)
+20:56:18.821  [CENTINELA] ACTUACIÓN     add_threat · premio-claro.net · Publicado como peligroso en la base de conocimiento.
+20:56:18.821  [CENTINELA] ACTUACIÓN     alert_users · premio-claro.net · 2 usuarios avisados.
+20:56:18.821  [CENTINELA] MEMORIA       bitácora #2 (91427400) · completed · pizarra: factura-dian.co=dangerous, premio-claro.net=dangerous
+20:56:18.821  [CENTINELA] RESUMEN       Observó 10 análisis de 2 dominios. Publicó 1 dominio(s) nuevos como amenaza. Avisó a 2 usuario(s) expuestos.
+20:56:18.821  [ENTORNO  ] agent_alerts  avisados de premio-claro.net: i1, i2
+
+20:56:18.821  ═══ ITERACIÓN 6 · 31 días después: el Centinela olvida lo que ya no se ve ═══
+20:56:18.821  [SISTEMA  ] RELOJ         reloj del agente adelantado a 2027-01-03
+20:56:18.942  [CENTINELA] PERCEPCIÓN    disparo «automatic» · ventana 30 d · 0 análisis · 0 dominio(s) · 1 creencia(s)
+20:56:18.942  [CENTINELA] RAZÓN         bancolombla-seguridad.com: utilidad 0 → retirar · Sin reportes hace 31 días: se retira de la base de conocimiento.
+20:56:18.942  [CENTINELA] PLANIFICACIÓN cupo 25 acción(es) → plan: retire(bancolombla-seguridad.com)
+20:56:18.942  [CENTINELA] ACTUACIÓN     retire_threat · bancolombla-seguridad.com · Sin reportes hace 31 días: se retira de la base de conocimiento.
+20:56:18.942  [CENTINELA] MEMORIA       bitácora #3 (451bc932) · completed · pizarra: vacía
+20:56:18.942  [CENTINELA] RESUMEN       Observó 0 análisis de 0 dominios. Retiró 1 sin actividad.
+20:56:18.942  [ANALISTA ] PERCEPCIÓN    dani · alertas@bancolombla-seguridad.com · asunto 20 car. · cuerpo 88 car. · 0 enlace(s)
+20:56:18.943  [ANALISTA ] RAZÓN         dani · reglas: imita «Bancolombia» → puntaje de reglas 43/100
+20:56:18.943  [ANALISTA ] MEMORIA       dani · caché fallo (huella 27207548…) · pizarra: 0 amenaza(s)
+20:56:18.943  [ANALISTA ] ACTUACIÓN     dani · SOSPECHOSO 43/100 · modelo «mail-guard-heuristics-v1» · 0.8 ms
+20:56:18.943  [SISTEMA  ] EFECTO        sin la campaña en la pizarra, el correo tranquilo vuelve a SOSPECHOSO 43
+
+20:56:18.943  Fin · 393 ms · 5 ciclos del Centinela · 64 filas en mail_scans
