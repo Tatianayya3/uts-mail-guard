@@ -64,11 +64,27 @@ const AGENT = {
   entorno: dim("[ENTORNO  ]"),
   sistema: bold("[SISTEMA  ]"),
 } as const;
-const log = (who: keyof typeof AGENT, block: string, message: string) =>
+/**
+ * `--solo=1-3` muestra solo esas iteraciones (las demás se ejecutan igual, en
+ * silencio, porque cada una parte del estado que dejó la anterior).
+ */
+const only = process.argv
+  .find((a) => a.startsWith("--solo="))
+  ?.slice(7)
+  .split("-")
+  .map(Number);
+let iteration = 0;
+const visible = () =>
+  !only || (iteration >= only[0]! && iteration <= (only[1] ?? only[0]!));
+const log = (who: keyof typeof AGENT, block: string, message: string) => {
+  if (!visible()) return;
   console.log(
     `${dim(clock())}  ${AGENT[who]} ${bold(block.padEnd(13))} ${message}`,
   );
+};
 const banner = (n: number, title: string) => {
+  iteration = n;
+  if (!visible()) return;
   console.log("");
   console.log(lime(`${clock()}  ═══ ITERACIÓN ${n} · ${title} ═══`));
 };

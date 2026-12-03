@@ -90,14 +90,20 @@ reglas que el SQL de `0006_agentes.sql`.
 La salida completa de una ejecución está en
 [`docs/reto-multiagente/salida-ejemplo.txt`](reto-multiagente/salida-ejemplo.txt).
 
-### Evidencia obligatoria (capturas)
+### Evidencia (capturas de la ejecución)
 
-1. Abre el proyecto en VS Code con `stress/reto-multiagente.ts` o `src/agents/sentinel/policy.ts`
-   visible en el editor.
-2. En la terminal integrada ejecuta `bun run reto:estres`.
-3. Toma capturas con **Win + Shift + S** de pantalla completa, para que se vea el **reloj de
-   Windows** en la barra de tareas además de la hora de cada línea. Sugerencia: una captura de
-   las iteraciones 1 a 3, una de la 4 y una de la 5 y la 6.
+Ejecución real del 2 de diciembre de 2026, a las 9:10 p. m. Se ve la hora del sistema en la
+barra de tareas y en cada línea del registro, y el código fuente abierto en el editor Zed al
+fondo. Cada captura muestra un tramo con `--solo=N-M`; las demás iteraciones se ejecutan igual,
+sin imprimir, porque cada una parte del estado que dejó la anterior.
+
+![Captura 1 · Iteraciones 1 a 3: ataque, el Centinela publica y acoplamiento. Al fondo, applyThreatIntel (threat-intel.ts:79).](reto-multiagente/captura-1.png)
+
+![Captura 2 · Iteración 4: tres entradas anómalas simultáneas, ruido y tres disparos a la vez. Al fondo, el escenario de estrés (reto-multiagente.ts).](reto-multiagente/captura-2.png)
+
+![Captura 3 · Iteraciones 5 y 6: conflicto de metas antes y después del ajuste, y olvido a los 31 días. Al fondo, GOAL_RANK y actionable (policy.ts:204-231).](reto-multiagente/captura-3.png)
+
+Para repetirlas: `bun run reto:estres -- --solo=1-3`, `--solo=4` y `--solo=5-6`.
 
 ---
 
