@@ -73,7 +73,8 @@ activas, publicarlas en la base de conocimiento y avisar a quienes recibieron es
   | **Descartar** | Proveedor masivo (gmail.com, outlook.com…) o reputación mixta                  | Ninguna (queda la explicación) |
 
 - **Utilidad:** `prioridad = 3·peligrosos + sospechosos + 2·usuarios − 2·seguros`. Si hay más
-  trabajo del que cabe en un ciclo (25 acciones), se atiende primero lo de mayor prioridad.
+  trabajo del que cabe en un ciclo (25 acciones), primero se publica y escala (detectar y
+  avisar) y después se refresca o retira; dentro de cada grupo, lo de mayor prioridad.
 - **No se engaña a sí mismo:** los veredictos que ya incluyen su conocimiento
   (`… + centinela`) no cuentan como reportes nuevos.
 
@@ -149,6 +150,9 @@ también borra sus alertas.
    conectados.
 
 ## 6. Pruebas
+
+Escenario de acoplamiento y prueba de estrés: `bun run reto:estres` (ver
+[RETO-MULTIAGENTE.md](RETO-MULTIAGENTE.md)).
 
 | Prueba                                                | Qué verifica                                                           |
 | ----------------------------------------------------- | ---------------------------------------------------------------------- |

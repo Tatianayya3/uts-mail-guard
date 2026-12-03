@@ -131,6 +131,26 @@ describe("Centinela · deliberación", () => {
       actionable(decisions, { ...DEFAULT_POLICY, maxActionsPerRun: 1 }),
     ).toHaveLength(1);
   });
+
+  test("con el cupo lleno, detectar una campaña nueva va antes que refrescar una conocida", () => {
+    // Prueba de estrés: la campaña conocida sigue creciendo (utilidad 34) y
+    // una nueva aparece con menos reportes (utilidad 10). Con solo la
+    // utilidad, el refresco ocupaba el único cupo y nadie avisaba de la nueva.
+    const decisions = deliberate(
+      [obs("conocida.co", 6, 0, 0, 8), obs("nueva.net", 2, 0, 0, 2)],
+      [threat("conocida.co", "dangerous", { dangerousReports: 5 })],
+      NOW,
+    );
+    expect(decisions.map((d) => [d.domain, d.decision, d.priority])).toEqual([
+      ["conocida.co", "refresh", 34],
+      ["nueva.net", "flag", 10],
+    ]);
+    const [chosen] = actionable(decisions, {
+      ...DEFAULT_POLICY,
+      maxActionsPerRun: 1,
+    });
+    expect(chosen).toMatchObject({ domain: "nueva.net", decision: "flag" });
+  });
 });
 
 function memoryRepo(observations: Observation[], known: ThreatDomain[] = []) {

@@ -201,12 +201,31 @@ export function deliberate(
   return decisions.sort((a, b) => b.priority - a.priority);
 }
 
-/** Decisiones que generan acciones, respetando el máximo por ejecución. */
+/**
+ * Jerarquía de metas. Detectar y avisar (O1, O2) va antes que mantener la
+ * base al día (O3). Sin esto, el refresco de una campaña conocida y muy
+ * reportada (más utilidad) ocupaba el cupo y una campaña NUEVA esperaba al
+ * siguiente ciclo sin que nadie fuera avisado (lo encontró la prueba de estrés).
+ */
+const GOAL_RANK: Record<SentinelDecision["decision"], number> = {
+  flag: 0,
+  escalate: 0,
+  refresh: 1,
+  retire: 1,
+  ignore: 2,
+};
+
+/** Decisiones que generan acciones: primero por meta, luego por utilidad, con tope por ejecución. */
 export function actionable(
   decisions: SentinelDecision[],
   policy: SentinelPolicy = DEFAULT_POLICY,
 ): SentinelDecision[] {
   return decisions
     .filter((d) => d.decision !== "ignore")
+    .sort(
+      (a, b) =>
+        GOAL_RANK[a.decision] - GOAL_RANK[b.decision] ||
+        b.priority - a.priority,
+    )
     .slice(0, policy.maxActionsPerRun);
 }

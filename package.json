@@ -19,6 +19,7 @@
     "demo:analizador": "bun microservicios-demo/analizador/microservicio.ts",
     "test:demo": "bun test microservicios-demo",
     "ops:status": "bun scripts/ops-status.ts",
+    "reto:estres": "bun services/history-service/stress/reto-multiagente.ts",
     "release:version": "bun scripts/bump-version.ts",
     "monitoring:up": "docker compose -f docker-compose.yml -f docker-compose.monitoring.yml up --build -d",
     "monitoring:render": "PROMETHEUS_CONFIG=prometheus.render.yml docker compose -f docker-compose.yml -f docker-compose.monitoring.yml up --build -d",
