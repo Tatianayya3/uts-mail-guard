@@ -15,16 +15,16 @@
   "dependencies": {
     "@mail-guard/contracts": "workspace:*",
     "clsx": "^2.1.1",
-    "lucide-react": "^1.59.0",
-    "tailwind-merge": "^3.7.0"
+    "lucide-react": "^1.87.0",
+    "tailwind-merge": "^3.7.3"
   },
   "peerDependencies": {
     "react": "^19.0.0"
   },
   "devDependencies": {
     "@repo/typescript-config": "*",
-    "@types/bun": "^1.4.3",
-    "@types/react": "^19.2.14",
+    "@types/bun": "^1.4.5",
+    "@types/react": "^19.3.3",
     "react": "19.3.1",
     "typescript": "^5.9.3",
     "zod": "^4.6.7"
