@@ -3,7 +3,7 @@
 # como build-arg o como variable de entorno en tiempo de ejecución:
 #   docker build -t mail-guard .
 #   docker run -e SERVICE=gateway -p 4000:4000 mail-guard
-FROM oven/bun:1.4-alpine AS install
+FROM oven/bun:1.5-alpine AS install
 WORKDIR /app
 COPY package.json bun.lock ./
 COPY packages ./packages
@@ -13,7 +13,7 @@ COPY apps/extension-dashboard/package.json apps/extension-dashboard/package.json
 COPY apps/extension-web/package.json apps/extension-web/package.json
 RUN bun install --frozen-lockfile --production --ignore-scripts
 
-FROM oven/bun:1.4-alpine AS runtime
+FROM oven/bun:1.5-alpine AS runtime
 WORKDIR /app
 ARG SERVICE=gateway
 ENV NODE_ENV=production SERVICE=${SERVICE}
